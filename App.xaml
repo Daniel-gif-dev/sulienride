@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application
+    x:Class="SulienRide.App"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <Color x:Key="SulienInk">#17130F</Color>
+            <Color x:Key="SulienGold">#C69A4B</Color>
+            <Color x:Key="SulienCream">#F7F3EB</Color>
+            <Color x:Key="SulienPaper">#FFFDF8</Color>
+            <Color x:Key="SulienMuted">#81796E</Color>
+            <Style TargetType="ContentPage">
+                <Setter Property="BackgroundColor" Value="{StaticResource SulienCream}" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

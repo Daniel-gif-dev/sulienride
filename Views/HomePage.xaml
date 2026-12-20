@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="SulienRide.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Sulien Ride">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,28" Spacing="20">
+
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                <Border
+                    BackgroundColor="{StaticResource SulienInk}"
+                    Stroke="{StaticResource SulienGold}"
+                    StrokeThickness="1"
+                    HeightRequest="44"
+                    WidthRequest="44"
+                    StrokeShape="RoundRectangle 22">
+                    <Label Text="S"
+                           FontFamily="serif"
+                           FontSize="27"
+                           TextColor="{StaticResource SulienGold}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+                <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
+                    <Label Text="SULIEN"
+                           FontAttributes="Bold"
+                           CharacterSpacing="3"
+                           FontSize="16"
+                           TextColor="{StaticResource SulienInk}" />
+                    <Label Text="R I D E"
+                           FontSize="9"
+                           CharacterSpacing="2"
+                           TextColor="{StaticResource SulienMuted}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <VerticalStackLayout Spacing="7">
+                <Label Text="CAMPUS MOBILITY"
+                       FontSize="10"
+                       FontAttributes="Bold"
+                       CharacterSpacing="2"
+                       TextColor="{StaticResource SulienGold}" />
+                <Label Text="Move freely.&#10;Earn independently."
+                       FontSize="34"
+                       FontFamily="serif"
+                       TextColor="{StaticResource SulienInk}"
+                       LineHeight="1.05" />
+                <Label Text="Your campus, a little closer."
+                       FontSize="14"
+                       TextColor="{StaticResource SulienMuted}" />
+            </VerticalStackLayout>
+
+            <Border
+                BackgroundColor="{StaticResource SulienPaper}"
+                Stroke="#E8E0D3"
+                StrokeThickness="1"
+                Padding="18"
+                StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Where are you going?"
+                           FontSize="21"
+                           FontFamily="serif"
+                           TextColor="{StaticResource SulienInk}" />
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="PICKUP POINT"
+                               FontSize="10"
+                               FontAttributes="Bold"
+                               CharacterSpacing="1"
+                               TextColor="{StaticResource SulienMuted}" />
+                        <Picker x:Name="PickupPicker"
+                                Title="Choose pickup point"
+                                ItemsSource="{Binding CampusStops}"
+                                SelectedIndex="0"
+                                TextColor="{StaticResource SulienInk}" />
+                    </VerticalStackLayout>
+
+                    <BoxView HeightRequest="1" Color="#E8E0D3" />
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="DESTINATION"
+                               FontSize="10"
+                               FontAttributes="Bold"
+                               CharacterSpacing="1"
+                               TextColor="{StaticResource SulienMuted}" />
+                        <Picker x:Name="DestinationPicker"
+                                Title="Choose destination"
+                                ItemsSource="{Binding CampusStops}"
+                                SelectedIndex="1"
+                                TextColor="{StaticResource SulienInk}" />
+                    </VerticalStackLayout>
+
+                    <Button Text="Continue"
+                            Clicked="OnContinueClicked"
+                            BackgroundColor="{StaticResource SulienGold}"
+                            TextColor="{StaticResource SulienInk}"
+                            FontAttributes="Bold"
+                            CornerRadius="10"
+                            HeightRequest="52" />
+                    <Label x:Name="FeedbackLabel"
+                           IsVisible="False"
+                           FontSize="12"
+                           TextColor="{StaticResource SulienMuted}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Border BackgroundColor="#EFE8DA" Padding="14" StrokeThickness="0" StrokeShape="RoundRectangle 12">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="RIDE" FontAttributes="Bold" FontSize="11" TextColor="{StaticResource SulienInk}" />
+                        <Label Text="Book a student driver" FontSize="11" TextColor="{StaticResource SulienMuted}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" BackgroundColor="#EFE8DA" Padding="14" StrokeThickness="0" StrokeShape="RoundRectangle 12">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="DELIVERY" FontAttributes="Bold" FontSize="11" TextColor="{StaticResource SulienInk}" />
+                        <Label Text="Send across campus" FontSize="11" TextColor="{StaticResource SulienMuted}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Label Text="NILE UNIVERSITY · PILOT EXPERIENCE"
+                   FontSize="9"
+                   CharacterSpacing="1.5"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{StaticResource SulienMuted}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
